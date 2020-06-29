@@ -1,17 +1,7 @@
 # PDM Gradle Plugin
 
-PDM provides a Gradle plugin that automatically generates a `dependencies.json` at build time. It's not currently in the Gradle Plugins Repository, but it can be added by adding this to your `settings.gradle`
-
-```gradle
-pluginManagement {
-    repositories {
-        maven {
-            url 'https://repo.bristermitten.me/repository/maven-public/'
-        }
-        gradlePluginPortal()
-    }
-}
-```
+PDM provides a Gradle plugin that automatically generates a `dependencies.json` at build time.
+The latest version can be found here: https://plugins.gradle.org/plugin/me.bristermitten.pdm
 
 From here you can add the plugin itself:
 ```gradle
@@ -39,7 +29,7 @@ pdm {
 ```
 
 
-Then, simply run the `pdm` task to generate a dependencies.json file in `build/resources/main`. Typically one would combine this with something like `build`, or run `pdm` automatically with something like `jar.dependsOn project.tasks.getByName('pdm')`
+Then, simply run the `pdm` task to generate a dependencies.json file in `build/resources/main`. Typically one would combine this with something like `build`, or run `pdm` automatically with something like `jar.dependsOn pdm`
 
 The task uses a cache to avoid querying repos every build. This is located in `build/tmp/pdm/cache`, stored as JSON text.
 This cache is invalided if the repositories or dependencies of the project change, but can also be overriden with the task `pdmGenDependencies`, or removed with the `clean` task.
