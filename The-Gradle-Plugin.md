@@ -6,7 +6,7 @@ The latest version can be found here: https://plugins.gradle.org/plugin/me.brist
 From here you can add the plugin itself:
 ```gradle
 plugins {
-    id 'me.bristermitten.pdm' version '0.0.1-SNAPSHOT'
+    id 'me.bristermitten.pdm' version '0.0.1'
 }
 ```
 
