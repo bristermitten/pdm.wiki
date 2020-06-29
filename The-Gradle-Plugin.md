@@ -29,7 +29,7 @@ pdm {
 ```
 
 
-Then, simply run the `pdm` task to generate a dependencies.json file in `build/resources/main`. Typically one would combine this with something like `build`, or run `pdm` automatically with something like `jar.dependsOn pdm`
+Then, simply run the `pdm` task to generate a dependencies.json file in `build/resources/main`. Typically one would combine this with something like `build`, or run `pdm` automatically with something like `jar.dependsOn project.tasks.getByName('pdm')`
 
 The task uses a cache to avoid querying repos every build. This is located in `build/tmp/pdm/cache`, stored as JSON text.
 This cache is invalided if the repositories or dependencies of the project change, but can also be overriden with the task `pdmGenDependencies`, or removed with the `clean` task.
